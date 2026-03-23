@@ -1,0 +1,210 @@
+/* ✅CSS Modules 样式 */
+.container {
+    padding: 20px;
+}
+
+.title {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-align: center;  /* 新增：居中 */
+}
+
+.count {
+    color: #666;
+    margin-bottom: 20px;
+    font-size: 14px;
+    text-align: center;  /* 新增：居中 */
+}
+
+
+/* 屏幕宽 1000px，就放 5 列（5 × 200px = 1000px）
+屏幕宽 600px，就放 3 列（3 × 200px = 600px）
+屏幕宽 450px，就放 2 列（2 × 200px = 400px，留白 50px）
+auto-fill 的作用：根据屏幕宽度，自动计算能放几列。不用写媒体查询就能自动适配手机、平板、电脑。
+
+minmax(250px, 1fr) 的意思是：
+最小 250px：再怎么窄也不能小于 250px
+最大 1fr：占满剩余空间（fr 是 fraction 的缩写，表示"一份"）
+举例：
+
+屏幕宽 1000px
+一行放 3 列：3 × 250px = 750px，还剩 250px
+每列分到剩余空间：250px ÷ 3 ≈ 83px
+每列最终宽度：250px + 83px = 333px */
+
+.userGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 8px;
+}
+
+.userCard {
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    padding: 16px;
+    /* 让行内元素或行内块元素在父容器里水平居中。 
+    元素类型	text-align 的作用
+    1.行内元素（img、span）	✅ 让元素本身居中
+    2.块元素（div、h3、p）	❌ 不作用在元素本身，只作用在里面的文字
+    让父容器里的行内内容居中。
+    它不会让 <h3> 这个块元素本身居中，而是让 <h3> 里面的文字居中。
+    常见的被居中元素：
+    文字
+    <img> 图片 
+    <span>、<a> 等行内元素
+    不能居中的：
+    <div> 本身（需要用 margin: 0 auto 或其他方法）*/
+    text-align: center;
+    /* 让属性变化时有动画过渡效果，而不是瞬间变化 */
+    transition: transform 0.2s, box-shadow 0.2s;
+    background-color:#f0eaf6;
+    /* 去掉链接的下划线和蓝色 */
+    text-decoration: none;
+    color: inherit;
+}
+
+.userCard:hover {
+    /* 向上移动 4px */
+    transform: translateY(-4px);
+    /* 第1个	0	水平偏移（正数向右，负数向左）
+第2个	4px	垂直偏移（正数向下，负数向上）
+第3个	12px	模糊半径（越大阴影越模糊）
+第4个	rgba(0, 0, 0, 0.1)	颜色（黑色，10% 透明度）
+视觉效果
+阴影在正下方 4px
+
+模糊 12px
+
+很淡的黑色，像浮起来的效果 */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.avatar {
+    border-radius: 50%;
+    width: 100px;
+    height: 100px;
+    /* cover	图片填满容器，可能裁剪，不变形
+contain	图片完整显示，可能留白，不变形
+fill	拉伸填满，会变形（默认值） */
+    object-fit: cover;
+}
+
+.userName {
+    /* 上，左右，下 */
+    margin: 12px 0 4px;
+    font-size: 18px;
+     color: #333;
+}
+
+.userInfo {
+  color: #667eea;
+  margin: 4px 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+
+.userEmail {
+    color: #aca7a7;
+    font-size: 20px;
+    /* 强制换行	防止长邮箱/URL 溢出卡片 */
+    word-break: break-all;
+}
+.searchInput {
+  width: 100%;
+  padding: 14px 20px;
+  font-size: 16px;
+  margin-bottom: 24px;
+  border: 2px solid #e0e0e0;
+  border-radius: 50px;
+  transition: all 0.3s;
+  outline: none;
+}
+
+.searchInput:focus {
+  border-color: #c7d0f7;
+  box-shadow: 0 0 0 3px rgba(202, 209, 242, 0.1);
+}
+
+/* 详情页样式 */
+/* 容器：居中，最大宽度800px */
+.container {
+  padding: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* 返回链接 */
+.backLink {
+  text-decoration: none;
+  color: #c7d0f7;
+  font-size: 16px;
+  display: inline-block;
+  margin-bottom: 20px;
+  transition: color 0.2s;
+}
+
+.backLink:hover {
+  color: #764ba2;
+  text-decoration: underline;
+}
+
+/* 内容区域 */
+.content {
+  text-align: left;
+  background: white;
+  border-radius: 24px;
+  padding: 32px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* 头像 */
+.avatar {
+  border-radius: 50%;
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border: 4px solid #c7d0f7;
+  margin-bottom: 20px;
+}
+
+/* 姓名 */
+.name {
+  font-size: 32px;
+  margin: 20px 0 16px;
+  color: #333;
+  font-weight: bold;
+}
+
+/* 信息行 */
+.info {
+  font-size: 18px;
+  margin: 12px 0;
+  color: #555;
+  line-height: 1.5;
+}
+
+.info strong {
+  color: #333;
+  font-weight: 600;
+  min-width: 60px;
+  display: inline-block;
+}
+
+/* 错误页面 */
+.errorContainer {
+  padding: 40px;
+  text-align: center;
+  background: white;
+  border-radius: 24px;
+  max-width: 500px;
+  margin: 50px auto;
+}
+
+.errorTitle {
+  font-size: 24px;
+  margin-bottom: 20px;
+  color: #666;
+}
